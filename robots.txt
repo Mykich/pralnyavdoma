@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://pralnyavdoma.com.ua/sitemap.xml
