@@ -37,6 +37,17 @@
         if (e.target.closest('a')) setMenu(false);
     });
 
+    // Лого в шапці — на самий верх сторінки. Шапка «липка», тому звичайне посилання #top
+    // нікуди не прокручувало: браузер вважав, що шапка вже на екрані (2026-12-07).
+    var brandLink = document.querySelector('.header .brand');
+    if (brandLink) brandLink.addEventListener('click', function (e) {
+        e.preventDefault();
+        if (nav && nav.classList.contains('is-open')) setMenu(false);
+        var smooth = !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+        window.scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'auto' });
+        if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+    });
+
     // Модальні вікна: будь-який елемент з data-modal="id"
     function closeModal() {
         if (!openModal) return;
