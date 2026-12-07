@@ -63,6 +63,26 @@ def render_delivery(data):
     return "".join(out)
 
 
+def money(n):
+    return f"{int(n):,}".replace(",", "\u00a0")
+
+
+def render_private(data):
+    """Рівні абонемента Private. Розмітка має збігатися з js/prices.js (renderPrivate)."""
+    out = []
+    for t in data["private"]["tiers"]:
+        w = t.get("windows_per_week", 1)
+        windows = "закріплене вікно забору раз на тиждень" if w == 1 else f"закріплені вікна забору {w} рази на тиждень"
+        lis = [f"<li>знижка {t['discount']}% одразу, без накопичення</li>", f"<li>{windows}</li>"]
+        if t.get("free"):
+            lis.append(f"<li>без доплати: {html.escape(', '.join(t['free']), quote=False)}</li>")
+        out.append(
+            f'<div class="private__tier"><p class="private__price"><strong>{money(t["amount"])} ₴</strong> / місяць</p>'
+            f'<ul>{"".join(lis)}</ul></div>'
+        )
+    return "".join(out)
+
+
 def render_club(data):
     return "".join(f"<li><strong>{c['discount']}%</strong> від {c['from']} ₴</li>" for c in data["club"])
 
@@ -97,6 +117,9 @@ def main():
                       lambda m: m.group(1) + str(d["min_order_outside"]) + m.group(3), text)
         text = re.sub(r'(<(span|strong) data-turnaround>)(.*?)(</\2>)',
                       lambda m: m.group(1) + html.escape(d["turnaround"], quote=False) + m.group(4), text)
+    if data.get("private", {}).get("tiers"):
+        text = re.sub(r'(<div class="private__tiers" data-private>)(.*?)(</div>\s*<p class="private__foot">)',
+                      lambda m: m.group(1) + render_private(data) + m.group(3), text, flags=re.S)
     if data.get("club"):
         text = re.sub(r'(<ul class="club__list" data-club>)(.*?)(</ul>)',
                       lambda m: m.group(1) + render_club(data) + m.group(3), text, flags=re.S)
