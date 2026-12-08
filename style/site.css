@@ -176,6 +176,22 @@ button { font: inherit; color: inherit; }
 .club__list li { border: 1px solid rgba(246, 243, 238, .3); border-radius: 12px; padding: 14px 22px; text-align: center; font-size: 14px; }
 .club__list strong { display: block; font-family: var(--serif); font-size: 34px; line-height: 1.1; }
 
+/* ---------- Абонемент Private (2026-12-07) ---------- */
+.private {
+    margin-top: 20px; padding: 32px 36px;
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow);
+}
+.private .eyebrow { color: var(--gold); }
+.private__title { font-family: var(--serif); font-size: 30px; line-height: 1.15; margin: 0 0 10px; }
+.private__head p { color: var(--muted); margin: 0; max-width: 640px; }
+.private__tiers { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 24px 0; }
+.private__tier { border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; background: var(--bg); }
+.private__price { margin: 0 0 10px; color: var(--muted); font-size: 14px; }
+.private__price strong { font-family: var(--serif); font-size: 34px; line-height: 1.1; color: var(--text); font-weight: 600; }
+.private__tier ul { margin: 0; padding-left: 18px; font-size: 15px; }
+.private__tier li + li { margin-top: 6px; }
+.private__foot { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin: 0; color: var(--muted); font-size: 14px; }
+
 /* ---------- Доставка ---------- */
 .delivery { display: grid; grid-template-columns: 1fr 1.1fr; gap: 56px; align-items: start; }
 .delivery__facts li { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
@@ -330,6 +346,7 @@ body.no-scroll { overflow: hidden; }
     .split__media { order: 0; }
     .price-cards { grid-template-columns: 1fr; }
     .club { flex-direction: column; align-items: flex-start; padding: 28px 24px; }
+    .private { padding: 28px 24px; }
     .footer__inner { grid-template-columns: 1fr; gap: 28px; }
 
     .mobile-bar {

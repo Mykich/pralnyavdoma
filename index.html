@@ -20,7 +20,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="./style/site.css?v=2026-11-25">
+    <link rel="stylesheet" href="./style/site.css?v=2026-12-07">
     <link rel="preload" as="image" href="./img/photo/entrance-front-1280.webp" imagesrcset="./img/photo/entrance-front-720.webp 720w, ./img/photo/entrance-front-1280.webp 1280w" imagesizes="(max-width: 900px) 100vw, 50vw">
     <link rel="icon" type="image/png" href="./img/favicon/favicon-96x96.png" sizes="96x96">
     <link rel="icon" type="image/svg+xml" href="./img/favicon/favicon.svg">
@@ -49,6 +49,9 @@
         "opens": "08:00",
         "closes": "21:00"
       }],
+      "geo": {"@type": "GeoCoordinates", "latitude": 50.4526, "longitude": 30.5051},
+      "hasMap": "https://www.google.com/maps/search/?api=1&query=50.4526,30.5051",
+      "areaServed": {"@type": "City", "name": "Київ"},
       "sameAs": ["https://t.me/CleanHomeKyivBot"]
     }
     </script>
@@ -230,6 +233,18 @@
                 </div>
                 <ul class="club__list" data-club><li><strong>5%</strong> від 2000 ₴</li><li><strong>10%</strong> від 5000 ₴</li></ul>
             </div>
+            <div class="private" id="private">
+                <div class="private__head">
+                    <p class="eyebrow">Абонемент Private</p>
+                    <h3 class="private__title">Гардероб під постійним доглядом</h3>
+                    <p>Щомісячний платіж зараховується на Ваш баланс, і з нього оплачуються замовлення. Невикористаний залишок переходить на наступний місяць. Якщо Ви вирішите відмовитися, ми повернемо залишок повністю.</p>
+                </div>
+                <div class="private__tiers" data-private><div class="private__tier"><p class="private__price"><strong>2 500 ₴</strong> / місяць</p><ul><li>знижка 5% одразу, без накопичення</li><li>закріплене вікно забору раз на тиждень</li><li>без доплати: виведення плям, кондиціонування</li></ul></div><div class="private__tier"><p class="private__price"><strong>5 000 ₴</strong> / місяць</p><ul><li>знижка 10% одразу, без накопичення</li><li>закріплені вікна забору 2 рази на тиждень</li><li>без доплати: виведення плям, кондиціонування, дрібний ремонт (ґудзик, шов)</li></ul></div></div>
+                <p class="private__foot">
+                    <span>Знижки не сумуються: діє більша з двох — абонемента або Pralnya Club.</span>
+                    <a href="https://t.me/CleanHomeKyivBot?start=private" target="_blank" rel="noopener" class="btn btn--primary"><svg class="btn__icon" aria-hidden="true"><use href="#i-tg"/></svg>Оформити в Telegram</a>
+                </p>
+            </div>
         </div>
     </section>
 
@@ -363,6 +378,10 @@
                 <details>
                     <summary>Чи є знижки для постійних клієнтів?</summary>
                     <p>Так, програма Pralnya Club: 5% від суми замовлень 2000 ₴ і 10% від 5000 ₴. Знижка діє автоматично на наступні замовлення (крім послуг ательє).</p>
+                </details>
+                <details>
+                    <summary>Що таке абонемент Private?</summary>
+                    <p>Щомісячний платіж (2 500 ₴ або 5 000 ₴) зараховується на Ваш баланс, і з нього оплачуються замовлення. Ви одразу отримуєте знижку 5% або 10%, закріплене вікно забору та частину послуг без доплати. Залишок переходить на наступний місяць, а при відмові ми повертаємо його повністю. <a href="#private">Детальніше</a></p>
                 </details>
             </div>
         </div>
@@ -541,7 +560,7 @@
     </div>
 </div>
 
-<script src="./js/site.js?v=2026-11-25"></script>
-<script src="./js/prices.js?v=2026-11-25b"></script>
+<script src="./js/site.js?v=2026-12-07"></script>
+<script src="./js/prices.js?v=2026-12-07"></script>
 </body>
 </html>

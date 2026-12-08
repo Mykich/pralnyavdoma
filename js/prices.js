@@ -64,6 +64,19 @@
             return '<li><strong>' + c.discount + '%</strong> від ' + c.from + ' ₴</li>';
         }).join('');
 
+        // Абонемент Private (розмітка — як render_private у tools/build_prices.py)
+        var priv = document.querySelector('[data-private]');
+        if (priv && data.private && data.private.tiers) {
+            priv.innerHTML = data.private.tiers.map(function (t) {
+                var w = t.windows_per_week || 1;
+                var windows = w === 1 ? 'закріплене вікно забору раз на тиждень' : 'закріплені вікна забору ' + w + ' рази на тиждень';
+                var lis = '<li>знижка ' + t.discount + '% одразу, без накопичення</li><li>' + windows + '</li>';
+                if (t.free && t.free.length) lis += '<li>без доплати: ' + esc(t.free.join(', ')) + '</li>';
+                var amount = String(t.amount).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0');
+                return '<div class="private__tier"><p class="private__price"><strong>' + amount + ' ₴</strong> / місяць</p><ul>' + lis + '</ul></div>';
+            }).join('');
+        }
+
         var insp = document.querySelector('[data-inspection]');
         if (insp && data.inspection_only && data.inspection_only.length) {
             var t = data.inspection_only.join(', ');
