@@ -20,7 +20,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="./style/site.css?v=2026-12-08">
+    <link rel="stylesheet" href="./style/site.css?v=2026-12-10">
     <link rel="preload" as="image" href="./img/photo/entrance-front-1280.webp" imagesrcset="./img/photo/entrance-front-720.webp 720w, ./img/photo/entrance-front-1280.webp 1280w" imagesizes="(max-width: 900px) 100vw, 50vw">
     <link rel="icon" type="image/png" href="./img/favicon/favicon-96x96.png" sizes="96x96">
     <link rel="icon" type="image/svg+xml" href="./img/favicon/favicon.svg">
@@ -206,7 +206,7 @@
             <div class="section__head">
                 <p class="eyebrow">Ціни</p>
                 <h2 class="section__title">Прозорий прайс без сюрпризів</h2>
-                <p class="section__lead">Ціни вказані за стандартний виріб. Остаточну вартість ми погоджуємо з Вами до початку роботи.</p>
+                <p class="section__lead">Ціни вказані за стандартний виріб. Остаточну вартість ми погоджуємо з Вами до початку роботи. <a href="#calc">Розрахувати замовлення →</a></p>
             </div>
             <div class="price-cards">
                 <div class="price-card">
@@ -223,6 +223,34 @@
                     <h3 class="price-card__title">Ательє</h3>
                     <ul class="prices__list" data-price-ids="601,605,603,602,607"><li><span>Підшити штани</span><span class="price">450 ₴</span></li><li><span>Вкоротити рукави сорочки</span><span class="price">450 ₴</span></li><li><span>Заміна блискавки: штани / спідниця</span><span class="price">550 ₴</span></li><li><span>Ремонт шва</span><span class="price">280 ₴</span></li><li><span>Дрібний ремонт одягу</span><span class="price">250 ₴</span></li></ul>
                     <button type="button" class="btn btn--ghost btn--block" data-modal="modal-price-atelier">Повний прайс</button>
+                </div>
+            </div>
+
+            <div class="calc" id="calc">
+                <div class="calc__head">
+                    <p class="eyebrow">Калькулятор</p>
+                    <h3 class="calc__title">Розрахуйте вартість замовлення</h3>
+                    <p>Оберіть речі — сума порахується одразу. Це попередній розрахунок: остаточну вартість ми підтвердимо після огляду речей, до початку роботи.</p>
+                </div>
+                <div class="calc__body">
+                    <div class="calc__pick">
+                        <div class="calc__tabs" role="tablist" aria-label="Розділи прайсу" data-calc-tabs></div>
+                        <ul class="calc__list" data-calc-list></ul>
+                    </div>
+                    <aside class="calc__summary" aria-label="Ваше замовлення">
+                        <h4 class="calc__sum-title">Ваше замовлення</h4>
+                        <ul class="calc__picked" data-calc-picked><li class="calc__empty">Оберіть речі ліворуч — сума з’явиться тут.</li></ul>
+                        <p class="calc__total"><span>Разом</span><strong data-calc-total>0&nbsp;₴</strong></p>
+                        <p class="calc__club" data-calc-club hidden></p>
+                        <label class="calc__zone">
+                            <span>Звідки забрати речі</span>
+                            <select data-calc-zone></select>
+                        </label>
+                        <p class="calc__delivery" data-calc-delivery></p>
+                        <a href="https://t.me/CleanHomeKyivBot?startapp" target="_blank" rel="noopener" class="btn btn--primary btn--block"><svg class="btn__icon" aria-hidden="true"><use href="#i-tg"/></svg>Оформити замовлення</a>
+                        <button type="button" class="calc__reset" data-calc-reset hidden>Очистити вибір</button>
+                        <p class="calc__note">Послуги ательє розраховує майстер після огляду. Знижка Pralnya Club діє автоматично, коли сума Ваших замовлень досягає порогу.</p>
+                    </aside>
                 </div>
             </div>
 
@@ -605,6 +633,8 @@
 </div>
 
 <script src="./js/site.js?v=2026-12-10"></script>
-<script src="./js/prices.js?v=2026-12-10"></script>
+<script src="./js/prices-data.js?v=2026-12-10b"></script>
+<script src="./js/calc.js?v=2026-12-10b"></script>
+<script src="./js/prices.js?v=2026-12-10b"></script>
 </body>
 </html>
