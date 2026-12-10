@@ -66,6 +66,13 @@
         lockScroll();
         var close = m.querySelector('.modal__close');
         if (close) close.focus();
+        // data-modal-section="textile" — одразу прокрутити прайс до потрібного розділу
+        var box = m.querySelector('.modal__content');
+        if (box) {
+            var key = trigger && trigger.getAttribute && trigger.getAttribute('data-modal-section');
+            var row = key && m.querySelector('[data-section="' + key + '"]');
+            box.scrollTop = row ? row.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop - 16 : 0;
+        }
     }
     document.addEventListener('click', function (e) {
         var t = e.target.closest('[data-modal]');

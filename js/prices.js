@@ -30,7 +30,7 @@
             var html = keys.map(function (key, n) {
                 var rows = data.items.filter(function (i) { return i.section === key; });
                 if (!rows.length) return '';
-                var head = n > 0 ? '<tr><td colspan="2" class="modal__table-group">' + esc(titles[key] || key) + '</td></tr>' : '';
+                var head = n > 0 ? '<tr data-section="' + esc(key) + '"><td colspan="2" class="modal__table-group">' + esc(titles[key] || key) + '</td></tr>' : '';
                 return head + rows.map(function (i) {
                     return '<tr><td>' + esc(i.name) + '</td><td>' + fmt(i) + '</td></tr>';
                 }).join('');
