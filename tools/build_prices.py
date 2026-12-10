@@ -40,7 +40,7 @@ def render_sections(data, keys):
         if not rows:
             continue
         if n > 0:
-            out.append(f'<tr><td colspan="2" class="modal__table-group">{html.escape(titles.get(key, key), quote=False)}</td></tr>')
+            out.append(f'<tr data-section="{key}"><td colspan="2" class="modal__table-group">{html.escape(titles.get(key, key), quote=False)}</td></tr>')
         out += [f"<tr><td>{html.escape(i['name'], quote=False)}</td><td>{fmt(i)}</td></tr>" for i in rows]
     return "".join(out)
 
