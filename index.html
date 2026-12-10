@@ -140,11 +140,11 @@
                 <h2 class="section__title">Що ми робимо</h2>
             </div>
             <div class="services">
-                <button type="button" class="service" data-modal="modal-price-washing">
+                <button type="button" class="service" data-modal="modal-laundry">
                     <svg class="service__icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="6" width="30" height="36" rx="3"/><circle cx="24" cy="26" r="9"/><path d="M15 12h4M33 12h0"/></svg>
                     <span class="service__title">Прання та прасування</span>
                     <span class="service__text">Сорочки, сукні, трикотаж, повсякденний одяг. Окремо — прасування без прання.</span>
-                    <span class="service__more">Ціни →</span>
+                    <span class="service__more">Детальніше →</span>
                 </button>
                 <button type="button" class="service" data-modal="modal-aquaclean">
                     <svg class="service__icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6c-7 10-11 16-11 22a11 11 0 0 0 22 0c0-6-4-12-11-22z"/><path d="M19 30a5 5 0 0 0 5 5"/></svg>
@@ -152,11 +152,11 @@
                     <span class="service__text">Пуховики, пальта, тренчі, кашемір — делікатно, із підбором режиму під матеріал.</span>
                     <span class="service__more">Детальніше →</span>
                 </button>
-                <button type="button" class="service" data-modal="modal-price-washing">
+                <button type="button" class="service" data-modal="modal-textile">
                     <svg class="service__icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 30h36v8H6z"/><path d="M10 30V18a4 4 0 0 1 4-4h20a4 4 0 0 1 4 4v12"/><path d="M14 22h8"/></svg>
                     <span class="service__title">Домашній текстиль</span>
                     <span class="service__text">Постільна білизна, ковдри, подушки, пледи, рушники, штори.</span>
-                    <span class="service__more">Ціни →</span>
+                    <span class="service__more">Детальніше →</span>
                 </button>
                 <button type="button" class="service" data-modal="modal-atelier">
                     <svg class="service__icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 38L38 10"/><circle cx="38" cy="10" r="3"/><path d="M8 20c6 0 10 4 10 10M20 8c0 6 4 10 10 10"/></svg>
@@ -521,6 +521,46 @@
         </table>
         <p class="note">Точна вартість залежить від складності роботи, матеріалу виробу та фурнітури. Майстер погоджує вартість із Вами до початку роботи.</p>
         <a href="https://t.me/CleanHomeKyivBot?start=atelier" target="_blank" rel="noopener" class="btn btn--primary btn--block">Записатися на консультацію</a>
+    </div>
+</div>
+
+<div class="modal" id="modal-laundry" role="dialog" aria-modal="true" aria-labelledby="mla-title" hidden>
+    <div class="modal__content modal__content--small">
+        <button type="button" class="modal__close" aria-label="Закрити вікно">&times;</button>
+        <h2 class="modal__title" id="mla-title">Прання та прасування</h2>
+        <p class="modal__lead">Повсякденний одяг перемо, сушимо та прасуємо з урахуванням тканини, кольору та рекомендацій на ярлику. Якщо річ уже чиста, можна замовити лише прасування.</p>
+        <h3 class="modal__subtitle">Що приймаємо</h3>
+        <ul class="ticks">
+            <li>сорочки, блузи, сукні та спідниці</li>
+            <li>футболки, трикотаж, светри, худі</li>
+            <li>джинси, брюки, шорти</li>
+            <li>прасування без прання: сорочки, брюки зі стрілками, піджаки, постільна білизна</li>
+        </ul>
+        <p class="note">Плями, катишки та делікатні тканини обговорюємо під час приймання. Перед початком роботи ми погоджуємо вартість із Вами.</p>
+        <div class="modal__actions">
+            <button type="button" class="btn btn--ghost" data-modal="modal-price-washing">Ціни</button>
+            <a href="https://t.me/CleanHomeKyivBot?start=order" target="_blank" rel="noopener" class="btn btn--primary">Оформити замовлення</a>
+        </div>
+    </div>
+</div>
+
+<div class="modal" id="modal-textile" role="dialog" aria-modal="true" aria-labelledby="mtx-title" hidden>
+    <div class="modal__content modal__content--small">
+        <button type="button" class="modal__close" aria-label="Закрити вікно">&times;</button>
+        <h2 class="modal__title" id="mtx-title">Домашній текстиль</h2>
+        <p class="modal__lead">Постільна білизна, ковдри та штори потребують дбайливого прання і правильного сушіння. Режим підбираємо під тканину та наповнювач, щоб речі зберегли м’якість і форму.</p>
+        <h3 class="modal__subtitle">Що приймаємо</h3>
+        <ul class="ticks">
+            <li>комплекти постільної білизни, наматрацники, покривала</li>
+            <li>ковдри, зокрема пухові, подушки, пледи</li>
+            <li>рушники та халати</li>
+            <li>штори, тюль і органза — вартість рахується за м²</li>
+        </ul>
+        <p class="note">Для штор знадобляться їхні розміри. Перед початком роботи ми погоджуємо вартість із Вами.</p>
+        <div class="modal__actions">
+            <button type="button" class="btn btn--ghost" data-modal="modal-price-washing">Ціни</button>
+            <a href="https://t.me/CleanHomeKyivBot?start=order" target="_blank" rel="noopener" class="btn btn--primary">Оформити замовлення</a>
+        </div>
     </div>
 </div>
 
