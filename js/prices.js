@@ -88,5 +88,9 @@
     fetch(API).then(function (r) {
         if (!r.ok) throw new Error(r.status);
         return r.json();
-    }).then(render).catch(function () { /* лишаємо статичну копію */ });
+    }).then(function (data) {
+        render(data);
+        // Калькулятор (js/calc.js) підхоплює свіжі ціни з цієї ж відповіді
+        document.dispatchEvent(new CustomEvent('prices:loaded', { detail: data }));
+    }).catch(function () { /* лишаємо статичну копію */ });
 })();

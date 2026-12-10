@@ -1,5 +1,5 @@
 """
-Оновлює статичну копію прайсу в index.html з єдиного джерела цін.
+Оновлює статичну копію прайсу в index.html і js/prices-data.js (калькулятор) з єдиного джерела цін.
 
     python tools/build_prices.py [шлях до prices.json]   # за замовчуванням ../mini/catalog/prices.json
 
@@ -16,6 +16,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 INDEX = os.path.join(ROOT, "index.html")
+DATA_JS = os.path.join(ROOT, "js", "prices-data.js")
 DEFAULT_JSON = os.path.join(ROOT, "..", "mini", "catalog", "prices.json")
 
 
@@ -92,6 +93,16 @@ def render_inspection(data):
     return t[:1].upper() + t[1:] + "."
 
 
+def write_data_js(data):
+    """Статична копія для калькулятора (js/calc.js), якщо API не відповів."""
+    keep = {k: data[k] for k in ("version", "sections", "items", "delivery", "club") if k in data}
+    keep["items"] = [{k: i[k] for k in ("id", "section", "name", "price", "unit") if k in i} for i in keep["items"]]
+    body = json.dumps(keep, ensure_ascii=False, separators=(",", ":"))
+    with open(DATA_JS, "w", encoding="utf-8") as f:
+        f.write("// Згенеровано tools/build_prices.py — не редагувати вручну.\n")
+        f.write("window.PRICES_FALLBACK = " + body + ";\n")
+
+
 def main():
     path = sys.argv[1] if len(sys.argv) > 1 else DEFAULT_JSON
     with open(path, encoding="utf-8") as f:
@@ -129,6 +140,7 @@ def main():
 
     with open(INDEX, "w", encoding="utf-8") as f:
         f.write(text)
+    write_data_js(data)
     print(f"✅ index.html оновлено з {path} (версія {data['version']})")
 
 
