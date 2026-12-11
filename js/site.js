@@ -1,4 +1,4 @@
-// Pralnya Vdoma: шапка, мобільне меню, модальні вікна, мобільна панель замовлення.
+// Пральня Вдома: шапка, мобільне меню, модальні вікна, мобільна панель замовлення.
 (function () {
     var header = document.querySelector('.header');
     var burger = document.getElementById('burger');
