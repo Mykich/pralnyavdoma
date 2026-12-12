@@ -53,6 +53,7 @@
         if (!openModal) return;
         openModal.hidden = true;
         openModal = null;
+        openSection = null;
         lockScroll();
         if (lastFocus) lastFocus.focus();
     }
@@ -64,16 +65,30 @@
         m.hidden = false;
         openModal = m;
         lockScroll();
+        // preventScroll: інакше мобільний Safari після фокусу на хрестику повертав вікно на початок
         var close = m.querySelector('.modal__close');
-        if (close) close.focus();
-        // data-modal-section="textile" — одразу прокрутити прайс до потрібного розділу
-        var box = m.querySelector('.modal__content');
-        if (box) {
-            var key = trigger && trigger.getAttribute && trigger.getAttribute('data-modal-section');
-            var row = key && m.querySelector('[data-section="' + key + '"]');
-            box.scrollTop = row ? row.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop - 16 : 0;
-        }
+        if (close) { try { close.focus({ preventScroll: true }); } catch (err) { close.focus(); } }
+        // data-modal-section="textile" — одразу прокрутити прайс до потрібного розділу.
+        // Повторюємо після відмалювання і коли прайс оновився з API (js/prices.js перебудовує таблицю).
+        openSection = (trigger && trigger.getAttribute && trigger.getAttribute('data-modal-section')) || null;
+        openedAt = Date.now();
+        scrollToSection();
+        if (window.requestAnimationFrame) requestAnimationFrame(scrollToSection);
+        setTimeout(scrollToSection, 150);
     }
+    var openSection = null;
+    var openedAt = 0;
+    function scrollToSection() {
+        if (!openModal) return;
+        var box = openModal.querySelector('.modal__content');
+        if (!box) return;
+        var row = openSection && openModal.querySelector('[data-section="' + openSection + '"]');
+        box.scrollTop = row ? row.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop - 12 : 0;
+    }
+    document.addEventListener('prices:loaded', function () {
+        // лише якщо клієнт ще не почав гортати сам (перші 3 секунди)
+        if (openSection && Date.now() - openedAt < 3000) setTimeout(scrollToSection, 0);
+    });
     document.addEventListener('click', function (e) {
         var t = e.target.closest('[data-modal]');
         if (t) { e.preventDefault(); showModal(t.getAttribute('data-modal'), t); return; }

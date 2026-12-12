@@ -274,15 +274,20 @@ body.no-scroll { overflow: hidden; }
 }
 .modal[hidden] { display: none; }
 .modal__content {
-    position: relative; width: 100%; max-width: 640px; max-height: calc(100vh - 48px); overflow-y: auto;
+    position: relative; width: 100%; max-width: 640px; max-height: calc(100vh - 48px); max-height: calc(100dvh - 48px); overflow-y: auto;
+    overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
     background: var(--surface); border-radius: 18px; padding: 40px 36px 32px;
     box-shadow: 0 20px 60px rgba(0, 0, 0, .25);
 }
 .modal__content--small { max-width: 520px; }
+.modal__content--wide { max-width: 1040px; }
+/* Хрестик «липкий»: лишається видимим, навіть коли вікно прокручене донизу (2026-12-12) */
 .modal__close {
-    position: absolute; top: 14px; right: 14px; width: 40px; height: 40px;
+    position: sticky; top: -26px; z-index: 3; display: block;
+    width: 40px; height: 40px; margin: -26px -22px -14px auto;
     border: 0; border-radius: 50%; background: var(--bg-alt); cursor: pointer;
-    font-size: 24px; line-height: 1;
+    font-size: 24px; line-height: 1; color: var(--text);
+    box-shadow: 0 2px 10px rgba(31, 35, 38, .12);
 }
 .modal__close:hover { background: var(--line); }
 .modal__title { font-family: var(--serif); font-size: 32px; line-height: 1.1; margin: 0 40px 16px 0; }
@@ -307,6 +312,14 @@ body.no-scroll { overflow: hidden; }
 
 /* ================= Адаптив ================= */
 /* ---------- Калькулятор (2026-12-10) ---------- */
+.calc-cta {
+    display: flex; justify-content: space-between; align-items: center; gap: 32px;
+    margin-top: 28px; padding: 32px 36px;
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+}
+.calc-cta__title { font-family: var(--serif); font-size: 30px; line-height: 1.15; margin-bottom: 10px; }
+.calc-cta__text p:last-child { color: var(--muted); margin: 0; max-width: 560px; }
+.calc-cta .btn { flex: none; }
 .calc {
     margin-top: 28px; padding: 36px;
     background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
@@ -361,6 +374,11 @@ body.no-scroll { overflow: hidden; }
 .calc__delivery { margin: 8px 0 18px; font-size: 14px; color: var(--muted); }
 .calc__reset { display: block; margin: 12px auto 0; padding: 4px 8px; border: 0; background: none; color: var(--muted); font-size: 14px; text-decoration: underline; cursor: pointer; }
 .calc__note { margin: 14px 0 0; font-size: 13px; color: var(--muted); }
+/* Калькулятор у модальному вікні */
+.modal .calc { margin: 0; padding: 0; border: 0; background: none; }
+.modal .calc__head { margin-right: 40px; }
+.modal .calc__summary { top: 0; }
+.modal .calc__list { max-height: 56vh; max-height: 56dvh; }
 .section__lead a { color: var(--text); font-weight: 600; text-underline-offset: 3px; }
 
 @media (max-width: 1100px) {
@@ -406,6 +424,7 @@ body.no-scroll { overflow: hidden; }
     .club { flex-direction: column; align-items: flex-start; padding: 28px 24px; }
     .private { padding: 28px 24px; }
     .calc { padding: 28px 24px; }
+    .calc-cta { flex-direction: column; align-items: flex-start; gap: 20px; padding: 28px 24px; }
     .calc__body { grid-template-columns: minmax(0, 1fr); }
     .calc__summary { position: static; }
     .calc__list { max-height: none; }
@@ -442,6 +461,10 @@ body.no-scroll { overflow: hidden; }
     .brand__name { font-size: 21px; }
     .club__list { width: 100%; }
     .calc { padding: 24px 16px; }
+    .calc-cta { padding: 24px 20px; }
+    .calc-cta .btn { width: 100%; }
+    .calc__title { font-size: 26px; }
+    .modal .calc__list { max-height: 44vh; max-height: 44dvh; }
     .calc__summary { padding: 20px 16px; }
     .club__list li { flex: 1; }
     .delivery__table-wrap { padding: 4px 18px 18px; }
@@ -451,7 +474,8 @@ body.no-scroll { overflow: hidden; }
     .contacts__buttons .btn { flex: 1 1 100%; }
     .footer__bottom { flex-direction: column; }
     .modal { padding: 0; align-items: flex-end; }
-    .modal__content { max-height: 92vh; border-radius: 18px 18px 0 0; padding: 32px 20px calc(24px + env(safe-area-inset-bottom)); }
+    .modal__content { max-height: 92vh; max-height: 92dvh; border-radius: 18px 18px 0 0; padding: 32px 20px calc(24px + env(safe-area-inset-bottom)); }
+    .modal__close { top: -22px; margin: -22px -8px -14px auto; }
     .modal__title { font-size: 28px; }
 }
 
